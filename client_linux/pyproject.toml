@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dexter-linux"
+version = "0.1.0"
+description = "Drives Dexter-1 on a Linux X11 desktop: a session daemon and a command line that talks to it"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = [
+    "dexter-interfaces",
+    "mss>=10.2,<11",
+    "python-xlib>=0.33",
+]
+
+[project.scripts]
+dexter-linux = "dexter_linux.cli:main"
+
+[tool.uv.sources]
+dexter-interfaces = { path = "../interfaces", editable = true }
+
+[tool.uv.workspace]
+members = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dexter_linux"]

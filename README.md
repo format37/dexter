@@ -92,7 +92,13 @@ uv pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.py
 uv run --no-sync dexter-server serve --host 127.0.0.1 --port 8765 --device cuda:0
 ```
 
-The client and the MCP in this repository are for macOS only.
+The MCP and the full client in this repository are for macOS only.
+
+### Linux (X11)
+
+[`client_linux/`](client_linux/README.md) holds a Linux port of the client side: the same session layer playing
+through an X11 desktop and screen stream, with a session daemon and a command line. It has no MCP yet, and it
+does not serve Wayland.
 
 ## Development
 
